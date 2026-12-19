@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add LAN Device",
+        "description": "Configure a smartphone or LAN device with a static IPv4 address for 100% local presence detection.",
+        "data": {
+          "name": "Device name",
+          "ip_address": "Static IPv4 address",
+          "device_type": "Device profile",
+          "scan_interval": "Scan interval (seconds)",
+          "consider_home": "Consider home grace period (seconds)"
+        },
+        "data_description": {
+          "name": "Friendly name for the device (e.g. iPhone Living Room).",
+          "ip_address": "Static IPv4 reserved on your router (e.g. 192.168.1.50).",
+          "device_type": "Choose iOS (enables TCP port 62078 probe) or Android/Generic (skips iOS TCP probe to avoid wasted timeouts).",
+          "scan_interval": "How often to probe the device on the LAN (10–300 s, default 20 s).",
+          "consider_home": "Seconds to keep the device 'home' after the last successful reply (30–3600 s, default 180 s)."
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a valid device name.",
+      "invalid_ip": "Enter a valid IPv4 address (e.g. 192.168.1.50).",
+      "already_configured": "A tracker for this IP address is already configured."
+    },
+    "abort": {
+      "already_configured": "A tracker for this IP address is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "LAN Device Presence Options",
+        "description": "Update the IP address, device profile, or timing parameters without removing the device tracker.",
+        "data": {
+          "ip_address": "Static IPv4 address",
+          "device_type": "Device profile",
+          "scan_interval": "Scan interval (seconds)",
+          "consider_home": "Consider home grace period (seconds)"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Enter a valid IPv4 address (e.g. 192.168.1.50).",
+      "already_configured": "Another device is already using this IP address."
+    }
+  },
+  "selector": {
+    "device_type": {
+      "options": {
+        "ios": "iOS (iPhone / iPad)",
+        "android": "Android",
+        "generic": "Generic LAN device"
+      }
+    }
+  }
+}

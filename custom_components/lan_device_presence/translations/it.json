@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aggiungi dispositivo LAN",
+        "description": "Configura uno smartphone o un dispositivo con indirizzo IPv4 statico in LAN per il rilevamento presenza 100% locale.",
+        "data": {
+          "name": "Nome dispositivo",
+          "ip_address": "Indirizzo IPv4 statico",
+          "device_type": "Profilo dispositivo",
+          "scan_interval": "Intervallo di scansione (secondi)",
+          "consider_home": "Periodo di grazia consider_home (secondi)"
+        },
+        "data_description": {
+          "name": "Nome del dispositivo (es. iPhone Alex).",
+          "ip_address": "IPv4 statico riservato sul router (es. 192.168.1.50).",
+          "device_type": "Scegli iOS (attiva probe TCP porta 62078) oppure Android/Generico (salta il probe TCP iOS per evitare timeout inutili).",
+          "scan_interval": "Ogni quanti secondi verificare il dispositivo in LAN (10–300 s, default 20 s).",
+          "consider_home": "Secondi per cui mantenere lo stato 'home' dopo l'ultima risposta valida (30–3600 s, default 180 s)."
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Inserisci un nome dispositivo valido.",
+      "invalid_ip": "Inserisci un indirizzo IPv4 valido (es. 192.168.1.50).",
+      "already_configured": "Esiste già un tracker configurato per questo indirizzo IP."
+    },
+    "abort": {
+      "already_configured": "Esiste già un tracker configurato per questo indirizzo IP."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni LAN Device Presence",
+        "description": "Modifica l'indirizzo IP, il profilo dispositivo o i parametri di temporizzazione senza rimuovere l'entità device_tracker.",
+        "data": {
+          "ip_address": "Indirizzo IPv4 statico",
+          "device_type": "Profilo dispositivo",
+          "scan_interval": "Intervallo di scansione (secondi)",
+          "consider_home": "Periodo di grazia consider_home (secondi)"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Inserisci un indirizzo IPv4 valido (es. 192.168.1.50).",
+      "already_configured": "Un altro dispositivo sta già usando questo indirizzo IP."
+    }
+  },
+  "selector": {
+    "device_type": {
+      "options": {
+        "ios": "iOS (iPhone / iPad)",
+        "android": "Android",
+        "generic": "Dispositivo LAN generico"
+      }
+    }
+  }
+}
