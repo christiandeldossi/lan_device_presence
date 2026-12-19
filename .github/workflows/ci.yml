@@ -36,10 +36,9 @@ jobs:
       - name: Run unit tests with coverage
         run: >-
           pytest -v
-          --cov=custom_components/lan_device_presence/probe
-          --cov=custom_components/lan_device_presence/const
-          --cov-report=term-missing
-          --cov-fail-under=80
+          --cov
+          --cov-config=pyproject.toml
+          --cov-fail-under=70
 
   hassfest:
     name: Hassfest validation

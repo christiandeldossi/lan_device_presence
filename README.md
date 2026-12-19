@@ -124,13 +124,13 @@ pytest -v
 
 ### 3. Code Coverage
 
-With `pytest-cov` (shows line-by-line missing coverage for the core Home-Assistant-independent modules):
+With `pytest-cov` (uses `[tool.coverage.run]` in `pyproject.toml` to measure the core Home-Assistant-independent modules `const.py` and `probe.py`):
 
 ```bash
-pytest --cov=custom_components/lan_device_presence/probe --cov=custom_components/lan_device_presence/const --cov-report=term-missing
+pytest --cov --cov-config=pyproject.toml
 ```
 
-Or check the entire package:
+Or check the entire package including Home Assistant glue modules:
 
 ```bash
 pytest --cov=custom_components/lan_device_presence --cov-report=term-missing

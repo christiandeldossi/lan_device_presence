@@ -1,3 +1,16 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["custom_components/lan_device_presence"]
+omit = [
+    "custom_components/lan_device_presence/__init__.py",
+    "custom_components/lan_device_presence/config_flow.py",
+    "custom_components/lan_device_presence/coordinator.py",
+    "custom_components/lan_device_presence/device_tracker.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+
