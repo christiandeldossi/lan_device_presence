@@ -483,6 +483,10 @@ class TestIntegrationMetadataAndSyntax(unittest.TestCase):
                 source = py_file.read_text(encoding="utf-8")
                 ast.parse(source, filename=str(py_file))
 
+    def test_tracker_entity_enabled_by_default(self) -> None:
+        source = (COMP_DIR / "device_tracker.py").read_text(encoding="utf-8")
+        self.assertIn("_attr_entity_registry_enabled_default = True", source)
+
 
 if __name__ == "__main__":
     unittest.main()

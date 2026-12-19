@@ -33,6 +33,9 @@ class LanDevicePresenceTracker(
     _attr_has_entity_name = True
     _attr_name = None
     _attr_source_type = SourceType.ROUTER
+    # ScannerEntity defaults to disabled for router-based trackers to avoid
+    # spamming entities; here every config entry is explicitly added by the user.
+    _attr_entity_registry_enabled_default = True
 
     def __init__(
         self,
